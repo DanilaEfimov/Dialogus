@@ -2,6 +2,30 @@
 
 #include <chrono>
 #include <QDebug>
+#include <QJsonObject>
+
+namespace {
+
+struct UserFields {
+    static constexpr QVector<const char*> names = {
+        MessageFields::id, MessageFields::chat, MessageFields::sender,
+        MessageFields::sendedAt, MessageFields::content
+    };
+
+    static constexpr const char* id = "id";
+    static constexpr const char* name = "name";
+    static constexpr const char* status = "status";
+    static constexpr const char* lastSeen = "last_seen";
+};
+
+bool hasRequiredFields(const QJsonObject& modelObj) {
+    for(const auto& field : UserFields::names)
+        if(!modelObj.contains(field))
+            return false;
+    return true;
+}
+
+}
 
 namespace dialogus::models {
 
@@ -43,6 +67,29 @@ User::time_point User::lastSeen() const
 void User::setLastSeen(time_point newLastSeen)
 {
     this->m_lastSeen = newLastSeen;
+}
+
+QJsonObject dialogus::models::User::toJson() const
+{
+    QJsonObject user;
+    user[UserFields::id] = static_cast<qlonglong>(this->m_id);
+    user[UserFields::name] = this->m_name;
+    user[UserFields::status] = static_cast<char>(this->m_status);
+    user[UserFields::lastSeen] = static_cast<qlonglong>(
+        this->m_lastSeen.time_since_epoch().count()
+    );
+    return user;
+}
+
+void User::fromJson(const QJsonObject &modelObj)
+{
+    if(!hasRequiredFields(modelObj))
+        throw std::runtime_error("User::fromJson: model object has not all required fields");
+
+    this->m_id = modelObj[UserFields::id].toInteger();
+    this->m_name = modelObj[UserFields::name].toString();
+    this->m_status = static_cast<UserStatus>(modelObj[UserFields::status].toInt());
+    this->m_lastSeen = modelObj[UserFields::lastSeen].toInteger();
 }
 
 }

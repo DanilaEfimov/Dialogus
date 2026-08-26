@@ -2,6 +2,7 @@
 #define USER_H
 
 #include "alias.h"
+#include "core/model.h"
 
 #include <QString>
 #include <chrono>
@@ -16,7 +17,7 @@ enum class UserStatus : uint8_t
     Offline
 };
 
-class User
+class User : public Model
 {
 public:
     using time_point = std::chrono::system_clock::time_point;
@@ -35,6 +36,9 @@ public:
 
     time_point lastSeen() const;
     void setLastSeen(time_point newLastSeen);
+
+    QJsonObject toJson() const;
+    void fromJson(const QJsonObject &modelObj);
 
 private:
     QString m_name;

@@ -2,6 +2,7 @@
 #define CHAT_H
 
 #include "alias.h"
+#include "model.h"
 
 #include <QString>
 #include <QVector>
@@ -11,7 +12,7 @@ namespace dialogus::models {
 
 using namespace dialogus::core;
 
-class Chat
+class Chat : public Model
 {
 public:
     using time_point = std::chrono::system_clock::time_point;
@@ -36,6 +37,9 @@ public:
 
     time_point lastActivity() const;
     void setLastActivity(time_point newLastActivity);
+
+    QJsonObject toJson() const;
+    void fromJson(const QJsonObject &modelObj);
 
 private:
     QString m_name;

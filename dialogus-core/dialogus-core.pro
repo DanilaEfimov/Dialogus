@@ -22,7 +22,9 @@ HEADERS += \
     $$INCLUDE_ROOT/core/alias.h \
     $$INCLUDE_ROOT/core/chat.h \
     $$INCLUDE_ROOT/core/message.h \
-    $$INCLUDE_ROOT/dsl_schema/content_node.h
+    $$INCLUDE_ROOT/dsl_schema/content_node.h \
+    include/core/model.h \
+    include/utils.h
 
 # Default rules for deployment.
 unix {
