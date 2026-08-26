@@ -9,15 +9,9 @@
 
 class Chat
 {
+public:
     using time_point = std::chrono::system_clock::time_point;
 
-    QString m_name;
-    ChatId m_id;
-    QVector<UserId> m_members;
-    QVector<MessageId> m_messages;
-    time_point m_lastActivity;
-
-public:
     Chat() = default;
     explicit Chat(ChatId id, const QString& name);
     explicit Chat(ChatId id, const QString& name, QVector<UserId>&& members,
@@ -38,6 +32,14 @@ public:
 
     time_point lastActivity() const;
     void setLastActivity(time_point newLastActivity);
+
+private:
+    QString m_name;
+    ChatId m_id;
+    QVector<UserId> m_members;
+    QVector<MessageId> m_messages;
+    time_point m_lastActivity;
+    //TODO: read marker
 };
 
 #endif // CHAT_H

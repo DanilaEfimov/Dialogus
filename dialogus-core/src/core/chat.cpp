@@ -35,17 +35,17 @@ void Chat::setLastActivity(time_point newLastActivity)
 
 QString Chat::name() const
 {
-    return m_name;
+    return this->m_name;
 }
 
 void Chat::setName(const QString &newName)
 {
-    m_name = newName;
+    this->m_name = newName;
 }
 
 ChatId Chat::id() const
 {
-    return m_id;
+    return this->m_id;
 }
 
 const QVector<UserId> &Chat::members() const

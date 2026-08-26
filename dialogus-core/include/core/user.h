@@ -14,14 +14,9 @@ enum class UserStatus : uint8_t
 
 class User
 {
+public:
     using time_point = std::chrono::system_clock::time_point;
 
-    QString m_name;
-    UserId m_id;
-    UserStatus m_status;
-    time_point m_lastSeen;
-
-public:
     User() = default;
     explicit User(UserId id, const QString& name);
     explicit User(UserId id, const QString& name, UserStatus status, time_point lastSeen);
@@ -36,6 +31,12 @@ public:
 
     time_point lastSeen() const;
     void setLastSeen(time_point newLastSeen);
+
+private:
+    QString m_name;
+    UserId m_id;
+    UserStatus m_status;
+    time_point m_lastSeen;
 };
 
 #endif // USER_H

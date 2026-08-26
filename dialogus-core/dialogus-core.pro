@@ -17,13 +17,16 @@ INCLUDEPATH += $$INCLUDE_ROOT
 SOURCES += \
     $$SOURCE_ROOT/core/dialoguscore.cpp \
     $$SOURCE_ROOT/core/user.cpp \
-    src/core/chat.cpp
+    src/core/chat.cpp \
+    src/core/message.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/core/dialoguscore.h \
     $$INCLUDE_ROOT/core/user.h \
     include/core/alias.h \
-    include/core/chat.h
+    include/core/chat.h \
+    include/core/message.h \
+    include/dsl_schema/content_node.h
 
 # Default rules for deployment.
 unix {
