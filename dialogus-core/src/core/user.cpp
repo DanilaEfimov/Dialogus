@@ -7,15 +7,17 @@
 namespace {
 
 struct UserFields {
-    static constexpr QVector<const char*> names = {
-        MessageFields::id, MessageFields::chat, MessageFields::sender,
-        MessageFields::sendedAt, MessageFields::content
-    };
-
     static constexpr const char* id = "id";
     static constexpr const char* name = "name";
     static constexpr const char* status = "status";
     static constexpr const char* lastSeen = "last_seen";
+
+    static QVector<const char*> names;
+};
+
+QVector<const char*> UserFields::names = {
+    UserFields::id, UserFields::name,
+    UserFields::status, UserFields::lastSeen
 };
 
 bool hasRequiredFields(const QJsonObject& modelObj) {
@@ -89,7 +91,11 @@ void User::fromJson(const QJsonObject &modelObj)
     this->m_id = modelObj[UserFields::id].toInteger();
     this->m_name = modelObj[UserFields::name].toString();
     this->m_status = static_cast<UserStatus>(modelObj[UserFields::status].toInt());
-    this->m_lastSeen = modelObj[UserFields::lastSeen].toInteger();
+    this->m_lastSeen = time_point {
+        std::chrono::nanoseconds {
+            modelObj[UserFields::lastSeen].toInteger()
+        }
+    };
 }
 
 }

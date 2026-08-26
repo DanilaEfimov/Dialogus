@@ -1,6 +1,8 @@
 #ifndef CONTENT_NODE_H
 #define CONTENT_NODE_H
 
+#include <QJsonObject>
+
 namespace dsl_schema {
 
 class ContentNode {

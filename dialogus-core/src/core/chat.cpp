@@ -9,16 +9,18 @@
 namespace {
 
 struct ChatFields {
-    static constexpr QVector<const char*> names = {
-        ChatFields::id, ChatFields::name, ChatFields::lastActivity,
-        ChatFields::members, ChatFields::messages
-    };
-
     static constexpr const char* id = "id";
     static constexpr const char* name = "name";
     static constexpr const char* members = "members";
     static constexpr const char* messages = "messages";
     static constexpr const char* lastActivity = "last_activity";
+
+    static QVector<const char*> names;
+};
+
+QVector<const char*> ChatFields::names = {
+    ChatFields::id, ChatFields::name, ChatFields::lastActivity,
+    ChatFields::members, ChatFields::messages
 };
 
 bool hasRequiredFields(const QJsonObject& modelObj) {
@@ -94,9 +96,13 @@ void Chat::fromJson(const QJsonObject &modelObj)
 
     this->m_id = modelObj[ChatFields::id].toInteger();
     this->m_name = modelObj[ChatFields::name].toString();
-    this->m_members = modelObj[ChatFields::members].toArray();
-    this->m_messages = modelObj[ChatFields::messages].toArray();
-    this->m_lastActivity = modelObj[ChatFields::lastActivity].toInteger();
+    this->m_members = utils::toVector<UserId>(modelObj[ChatFields::members].toArray());
+    this->m_messages = utils::toVector<MessageId>(modelObj[ChatFields::messages].toArray());
+    this->m_lastActivity = time_point {
+        std::chrono::nanoseconds {
+            modelObj[ChatFields::lastActivity].toInteger()
+        }
+    };
 }
 
 QString Chat::name() const

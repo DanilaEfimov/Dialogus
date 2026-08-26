@@ -26,6 +26,7 @@ HEADERS += \
     $$INCLUDE_ROOT/dsl_schema/content_node.h \
     include/core/model.h \
     include/core/readmarker.h \
+    include/exceptions/base.h \
     include/utils.h
 
 # Default rules for deployment.

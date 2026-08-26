@@ -19,7 +19,7 @@ public:
 
     Message() = default;
     explicit Message(MessageId id, UserId senderId, ChatId fromChat, time_point sendedAt,
-                     std::unique_ptr<dsl_schema::ContentNode> content);
+                     std::unique_ptr<dsl_schema::ContentNode>&& content);
 
     MessageId id() const;
     ChatId chat() const;
