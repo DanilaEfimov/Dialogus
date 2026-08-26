@@ -1,6 +1,9 @@
 #include "core/readmarker.h"
+#include "exceptions/nosuchuserexception.h"
 
 #include <QDebug>
+
+using namespace dialogus::exceptions;
 
 namespace dialogus::core {
 
@@ -35,8 +38,7 @@ void ReadMarker::updateLastReaded(UserId user, time_point pointer)
 ReadMarker::time_point ReadMarker::lastReadedOf(UserId user)
 {
     if(!this->m_lastReaded.contains(user))
-        throw std::runtime_error(std::string("ReadMarker::lastReadedOf: no such user: ")
-                                 + std::to_string(user));
+        throw NoSuchUserException("ReadMarker::lastReadedOf: no such user", user);
 
     return this->m_lastReaded.at(user);
 }

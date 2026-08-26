@@ -2,8 +2,8 @@
 
 namespace dialogus::exceptions {
 
-NoSuchChatException::NoSuchChatException(std::string msg)
-    : DialogusException(msg)
+NoSuchChatException::NoSuchChatException(std::string msg, int64_t id)
+    : NoSuchIdException(msg, id)
 {}
 
 }

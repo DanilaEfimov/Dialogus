@@ -1,14 +1,14 @@
 #ifndef NOSUCHUSEREXCEPTION_H
 #define NOSUCHUSEREXCEPTION_H
 
-#include "base.h"
+#include "nosuchidexception.h"
 
 namespace dialogus::exceptions {
 
-class NoSuchUserException : public DialogusException
+class NoSuchUserException : public NoSuchIdException
 {
 public:
-    NoSuchUserException(std::string msg);
+    NoSuchUserException(std::string msg, int64_t id);
 };
 
 }

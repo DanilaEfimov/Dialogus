@@ -1,10 +1,14 @@
 #include "core/chat.h"
 #include "utils.h"
+#include "exceptions/missedfieldexception.h"
 
 #include <QDebug>
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QJsonArray>
+
+
+using namespace dialogus::exceptions;
 
 namespace {
 
@@ -23,11 +27,19 @@ QVector<const char*> ChatFields::names = {
     ChatFields::members, ChatFields::messages
 };
 
-bool hasRequiredFields(const QJsonObject& modelObj) {
+constexpr const char* hasRequiredFields(const QJsonObject& modelObj) {
     for(const auto& field : ChatFields::names)
         if(!modelObj.contains(field))
-            return false;
-    return true;
+            return field;
+    return nullptr;
+}
+
+RequiredFieldType fieldsType(const char* field) {
+    if(field == ChatFields::id) return RequiredFieldType::Integer;
+    else if(field == ChatFields::name) return RequiredFieldType::String;
+    else if(field == ChatFields::members) return RequiredFieldType::Array;
+    else if(field == ChatFields::messages) return RequiredFieldType::Array;
+    else return RequiredFieldType::Integer;
 }
 
 }
@@ -91,8 +103,13 @@ QJsonObject Chat::toJson() const
 
 void Chat::fromJson(const QJsonObject &modelObj)
 {
-    if(!hasRequiredFields(modelObj))
-        throw std::runtime_error("Chat::fromJson: model object has not all required fields");
+    const char* missedField = hasRequiredFields(modelObj);
+    if(!missedField)
+        throw MissedFieldException(
+                "Chat::fromJson: model object has not all required fields",
+                missedField,
+                fieldsType(missedField)
+            );
 
     this->m_id = modelObj[ChatFields::id].toInteger();
     this->m_name = modelObj[ChatFields::name].toString();

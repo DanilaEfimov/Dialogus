@@ -1,4 +1,5 @@
 #include "core/message.h"
+#include "exceptions/missedfieldexception.h"
 
 #include "utils.h"
 
@@ -6,6 +7,8 @@
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QJsonArray>
+
+using namespace dialogus::exceptions;
 
 namespace {
 
@@ -24,11 +27,19 @@ QVector<const char*> MessageFields::names = {
     MessageFields::sendedAt, MessageFields::content
 };
 
-bool hasRequiredFields(const QJsonObject& modelObj) {
+constexpr const char* hasRequiredFields(const QJsonObject& modelObj) {
     for(const auto& field : MessageFields::names)
         if(!modelObj.contains(field))
-            return false;
-    return true;
+            return field;
+    return nullptr;
+}
+
+RequiredFieldType fieldsType(const char* field) {
+    if(field == MessageFields::id) return RequiredFieldType::Integer;
+    else if(field == MessageFields::chat) return RequiredFieldType::Integer;
+    else if(field == MessageFields::sender) return RequiredFieldType::Integer;
+    else if(field == MessageFields::sendedAt) return RequiredFieldType::Integer;
+    else return RequiredFieldType::Object;
 }
 
 }
@@ -93,18 +104,23 @@ QJsonObject Message::toJson() const
 
 void Message::fromJson(const QJsonObject &modelObj)
 {
-    if(!hasRequiredFields(modelObj))
-        throw std::runtime_error("Message::fromJson: model object has not all required fields");
+    const char* missedField = hasRequiredFields(modelObj);
+    if(!missedField)
+        throw MissedFieldException(
+                "Message::fromJson: model object has not all required fields",
+                missedField,
+                fieldsType(missedField)
+            );
 
     this->m_id = modelObj[MessageFields::id].toInteger();
     this->m_chat = modelObj[MessageFields::chat].toInteger();
     this->m_sender = modelObj[MessageFields::sender].toInteger();
+    this->m_content->fromJson(modelObj[MessageFields::content].toObject());
     this->m_sendedAt = time_point{
         std::chrono::nanoseconds {
             modelObj[MessageFields::sendedAt].toInteger()
         }
     };
-    this->m_content->fromJson(modelObj[MessageFields::content].toObject());
 }
 
 }

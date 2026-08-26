@@ -1,8 +1,11 @@
 #include "core/user.h"
+#include "exceptions/missedfieldexception.h"
 
 #include <chrono>
 #include <QDebug>
 #include <QJsonObject>
+
+using namespace dialogus::exceptions;
 
 namespace {
 
@@ -20,11 +23,19 @@ QVector<const char*> UserFields::names = {
     UserFields::status, UserFields::lastSeen
 };
 
-bool hasRequiredFields(const QJsonObject& modelObj) {
+constexpr const char* hasRequiredFields(const QJsonObject& modelObj) {
     for(const auto& field : UserFields::names)
         if(!modelObj.contains(field))
-            return false;
-    return true;
+            return field;
+    return nullptr;
+}
+
+RequiredFieldType fieldsType(const char* field) {
+    if(field == UserFields::id) return RequiredFieldType::Integer;
+    else if(field == UserFields::name) return RequiredFieldType::String;
+    else if(field == UserFields::status) return RequiredFieldType::Integer;
+    else if(field == UserFields::lastSeen) return RequiredFieldType::Integer;
+    else return RequiredFieldType::Object;
 }
 
 }
@@ -85,8 +96,13 @@ QJsonObject dialogus::models::User::toJson() const
 
 void User::fromJson(const QJsonObject &modelObj)
 {
-    if(!hasRequiredFields(modelObj))
-        throw std::runtime_error("User::fromJson: model object has not all required fields");
+    const char* missedField = hasRequiredFields(modelObj);
+    if(!missedField)
+        throw MissedFieldException(
+                "User::fromJson: model object has not all required fields",
+                missedField,
+                fieldsType(missedField)
+            );
 
     this->m_id = modelObj[UserFields::id].toInteger();
     this->m_name = modelObj[UserFields::name].toString();

@@ -19,6 +19,7 @@ SOURCES += \
     src/exceptions/invalidargumentexception.cpp \
     src/exceptions/missedfieldexception.cpp \
     src/exceptions/nosuchchatexception.cpp \
+    src/exceptions/nosuchidexception.cpp \
     src/exceptions/nosuchmessageexception.cpp \
     src/exceptions/alreadyexistsexception.cpp \
     src/exceptions/nosuchuserexception.cpp
@@ -37,6 +38,7 @@ HEADERS += \
     include/exceptions/invalidargumentexception.h \
     include/exceptions/missedfieldexception.h \
     include/exceptions/nosuchchatexception.h \
+    include/exceptions/nosuchidexception.h \
     include/exceptions/nosuchmessageexception.h \
     include/exceptions/nosuchuserexception.h \
     include/utils.h

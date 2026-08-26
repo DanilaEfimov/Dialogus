@@ -1,14 +1,14 @@
 #ifndef NOSUCHCHATEXCEPTION_H
 #define NOSUCHCHATEXCEPTION_H
 
-#include "base.h"
+#include "nosuchidexception.h"
 
 namespace dialogus::exceptions {
 
-class NoSuchChatException : public DialogusException
+class NoSuchChatException : public NoSuchIdException
 {
 public:
-    NoSuchChatException(std::string msg);
+    NoSuchChatException(std::string msg, int64_t id);
 };
 
 }
