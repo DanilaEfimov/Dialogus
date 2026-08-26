@@ -18,7 +18,8 @@ SOURCES += \
     src/core/readmarker.cpp \
     src/exceptions/nosuchchatexception.cpp \
     src/exceptions/nosuchmessageexception.cpp \
-    src/exceptions/nosuchuserexception.cpp
+    src/exceptions/nosuchuserexception.cpp \
+    src/exceptoins/alreadyexistsexception.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/dialoguscore.h \
@@ -29,6 +30,7 @@ HEADERS += \
     $$INCLUDE_ROOT/dsl_schema/content_node.h \
     include/core/model.h \
     include/core/readmarker.h \
+    include/exceptions/alreadyexistsexception.h \
     include/exceptions/base.h \
     include/exceptions/nosuchchatexception.h \
     include/exceptions/nosuchmessageexception.h \
