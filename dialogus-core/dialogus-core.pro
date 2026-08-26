@@ -17,6 +17,7 @@ SOURCES += \
     $$SOURCE_ROOT/core/message.cpp \
     src/core/readmarker.cpp \
     src/exceptions/nosuchchatexception.cpp \
+    src/exceptions/nosuchmessageexception.cpp \
     src/exceptions/nosuchuserexception.cpp
 
 HEADERS += \
@@ -30,6 +31,7 @@ HEADERS += \
     include/core/readmarker.h \
     include/exceptions/base.h \
     include/exceptions/nosuchchatexception.h \
+    include/exceptions/nosuchmessageexception.h \
     include/exceptions/nosuchuserexception.h \
     include/utils.h
 
