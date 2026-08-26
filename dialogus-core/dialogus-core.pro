@@ -17,10 +17,11 @@ SOURCES += \
     $$SOURCE_ROOT/core/message.cpp \
     src/core/readmarker.cpp \
     src/exceptions/invalidargumentexception.cpp \
+    src/exceptions/missedfieldexception.cpp \
     src/exceptions/nosuchchatexception.cpp \
     src/exceptions/nosuchmessageexception.cpp \
-    src/exceptions/nosuchuserexception.cpp \
-    src/exceptoins/alreadyexistsexception.cpp
+    src/exceptions/alreadyexistsexception.cpp \
+    src/exceptions/nosuchuserexception.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/dialoguscore.h \
@@ -34,6 +35,7 @@ HEADERS += \
     include/exceptions/alreadyexistsexception.h \
     include/exceptions/base.h \
     include/exceptions/invalidargumentexception.h \
+    include/exceptions/missedfieldexception.h \
     include/exceptions/nosuchchatexception.h \
     include/exceptions/nosuchmessageexception.h \
     include/exceptions/nosuchuserexception.h \

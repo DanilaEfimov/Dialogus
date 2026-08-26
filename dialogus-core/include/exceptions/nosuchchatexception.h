@@ -3,10 +3,14 @@
 
 #include "base.h"
 
+namespace dialogus::exceptions {
+
 class NoSuchChatException : public DialogusException
 {
 public:
-    NoSuchChatException(const char* msg);
+    NoSuchChatException(std::string msg);
 };
+
+}
 
 #endif // NOSUCHCHATEXCEPTION_H

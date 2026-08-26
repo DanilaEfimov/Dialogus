@@ -2,13 +2,17 @@
 #define BASE_H
 
 #include <stdexcept>
+#include <string>
 
 namespace dialogus::exceptions {
 
 class DialogusException : public std::exception
 {
-    DialogusException(const char* msg)
-        : std::exception(msg)
+    std::string m_what;
+
+public:
+    DialogusException(std::string msg)
+        : m_what(msg)
     {}
 
     virtual ~DialogusException() = default;

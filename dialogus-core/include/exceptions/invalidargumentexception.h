@@ -8,7 +8,7 @@ namespace dialogus::exceptions {
 class InvalidArgumentException : public DialogusException
 {
 public:
-    InvalidArgumentException(const char* msg);
+    InvalidArgumentException(std::string msg);
 };
 
 }

@@ -8,7 +8,7 @@ namespace dialogus::exceptions {
 class AlreadyExistsException : public DialogusException
 {
 public:
-    AlreadyExistsException(const char* msg);
+    AlreadyExistsException(std::string msg);
 };
 
 }

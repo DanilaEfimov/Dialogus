@@ -8,7 +8,7 @@ namespace dialogus::exceptions {
 class NoSuchMessageException : public DialogusException
 {
 public:
-    NoSuchMessageException(const char* msg);
+    NoSuchMessageException(std::string msg);
 };
 
 }
