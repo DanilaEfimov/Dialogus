@@ -1,6 +1,8 @@
 #ifndef USER_H
 #define USER_H
 
+#include "alias.h"
+
 #include <QString>
 #include <chrono>
 
@@ -14,17 +16,17 @@ class User
 {
     using time_point = std::chrono::system_clock::time_point;
 
-    QString m_id;
     QString m_name;
+    UserId m_id;
     UserStatus m_status;
     time_point m_lastSeen;
 
 public:
     User() = default;
-    explicit User(const QString& id, const QString& name);
-    explicit User(const QString& id, const QString& name, UserStatus status, time_point lastSeen);
+    explicit User(const UserId& id, const QString& name);
+    explicit User(const UserId& id, const QString& name, UserStatus status, time_point lastSeen);
 
-    QString id() const;
+    UserId id() const;
 
     QString name() const;
     void setName(const QString &newName);
