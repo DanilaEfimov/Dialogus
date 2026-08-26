@@ -22,7 +22,8 @@ SOURCES += \
     src/exceptions/nosuchidexception.cpp \
     src/exceptions/nosuchmessageexception.cpp \
     src/exceptions/alreadyexistsexception.cpp \
-    src/exceptions/nosuchuserexception.cpp
+    src/exceptions/nosuchuserexception.cpp \
+    src/interfaces/event.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/dialoguscore.h \
@@ -41,6 +42,8 @@ HEADERS += \
     include/exceptions/nosuchidexception.h \
     include/exceptions/nosuchmessageexception.h \
     include/exceptions/nosuchuserexception.h \
+    include/interfaces/event.h \
+    include/interfaces/event_types.h \
     include/utils.h
 
 # Default rules for deployment.

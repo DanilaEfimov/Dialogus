@@ -3,7 +3,7 @@
 
 #include <QJsonObject>
 
-namespace dsl_schema {
+namespace dialogus::dsl_schema {
 
 class ContentNode {
 public:

@@ -70,7 +70,8 @@ Chat::Chat(
     m_lastActivity(lastActivity)
 {
     qDebug() << "Chat::Chat(ChatId id,const QString &name,QVector<UserId> &&members,QVector<MessageId> &&messages,time_point lastActivity)";
-    qDebug() << "args: id=" << id << ", members=" << members << ", messages=" << messages << ", lastActivity=" << lastActivity.time_since_epoch();
+    qDebug() << "args: id=" << id << ", members=" << members << ", messages=" << messages
+             << ", lastActivity=" << lastActivity.time_since_epoch();
 }
 
 const QVector<MessageId>& Chat::messages() const
