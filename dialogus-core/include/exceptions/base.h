@@ -7,6 +7,10 @@ namespace dialogus::exceptions {
 
 class DialogusException : public std::exception
 {
+    DialogusException(const char* msg)
+        : std::exception(msg)
+    {}
+
     virtual ~DialogusException() = default;
 };
 

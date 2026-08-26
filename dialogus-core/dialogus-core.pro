@@ -15,7 +15,9 @@ SOURCES += \
     $$SOURCE_ROOT/core/user.cpp \
     $$SOURCE_ROOT/core/chat.cpp \
     $$SOURCE_ROOT/core/message.cpp \
-    src/core/readmarker.cpp
+    src/core/readmarker.cpp \
+    src/exceptions/nosuchchatexception.cpp \
+    src/exceptions/nosuchuserexception.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/dialoguscore.h \
@@ -27,6 +29,8 @@ HEADERS += \
     include/core/model.h \
     include/core/readmarker.h \
     include/exceptions/base.h \
+    include/exceptions/nosuchchatexception.h \
+    include/exceptions/nosuchuserexception.h \
     include/utils.h
 
 # Default rules for deployment.
