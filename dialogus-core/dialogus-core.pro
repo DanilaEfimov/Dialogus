@@ -14,7 +14,8 @@ SOURCES += \
     $$SOURCE_ROOT/dialoguscore.cpp \
     $$SOURCE_ROOT/core/user.cpp \
     $$SOURCE_ROOT/core/chat.cpp \
-    $$SOURCE_ROOT/core/message.cpp
+    $$SOURCE_ROOT/core/message.cpp \
+    src/core/readmarker.cpp
 
 HEADERS += \
     $$INCLUDE_ROOT/dialoguscore.h \
@@ -24,6 +25,7 @@ HEADERS += \
     $$INCLUDE_ROOT/core/message.h \
     $$INCLUDE_ROOT/dsl_schema/content_node.h \
     include/core/model.h \
+    include/core/readmarker.h \
     include/utils.h
 
 # Default rules for deployment.
