@@ -2,6 +2,8 @@
 
 #include <QDebug>
 
+namespace dialogus::models {
+
 Chat::Chat(
     ChatId id,
     const QString &name,
@@ -71,4 +73,6 @@ void Chat::addMessage(MessageId newMessageId)
 void Chat::removeMessage(MessageId messageId)
 {
     this->m_messages.removeAll(messageId);
+}
+
 }

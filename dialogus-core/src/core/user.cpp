@@ -3,6 +3,8 @@
 #include <chrono>
 #include <QDebug>
 
+namespace dialogus::models {
+
 User::User(UserId id, const QString &name)
     : m_name(name),
     m_id(id),
@@ -41,4 +43,6 @@ User::time_point User::lastSeen() const
 void User::setLastSeen(time_point newLastSeen)
 {
     this->m_lastSeen = newLastSeen;
+}
+
 }

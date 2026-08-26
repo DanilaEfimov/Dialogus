@@ -6,6 +6,10 @@
 #include <QString>
 #include <chrono>
 
+namespace dialogus::models {
+
+using namespace dialogus::core;
+
 enum class UserStatus : uint8_t
 {
     Online,
@@ -38,5 +42,7 @@ private:
     UserStatus m_status;
     time_point m_lastSeen;
 };
+
+}
 
 #endif // USER_H

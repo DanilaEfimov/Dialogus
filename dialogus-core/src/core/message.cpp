@@ -1,3 +1,7 @@
 #include "core/message.h"
 
-Message::Message() {}
+namespace dialogus::models {
+
+
+
+}

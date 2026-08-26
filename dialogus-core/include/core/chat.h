@@ -7,6 +7,10 @@
 #include <QVector>
 #include <chrono>
 
+namespace dialogus::models {
+
+using namespace dialogus::core;
+
 class Chat
 {
 public:
@@ -41,5 +45,7 @@ private:
     time_point m_lastActivity;
     //TODO: read marker
 };
+
+}
 
 #endif // CHAT_H

@@ -5,7 +5,11 @@
 #include "dsl_schema/content_node.h"
 
 #include <chrono>
-#include
+#include <memory>
+
+namespace dialogus::models {
+
+using namespace dialogus::core;
 
 class Message
 {
@@ -21,5 +25,7 @@ private:
     time_point m_sendedAt;
     std::unique_ptr<dsl_schema::ContentNode> content;
 };
+
+}
 
 #endif // MESSAGE_H
