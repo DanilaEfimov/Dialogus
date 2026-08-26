@@ -17,13 +17,21 @@ public:
     using time_point = std::chrono::system_clock::time_point;
 
     Message() = default;
+    explicit Message(MessageId id, UserId senderId, ChatId fromChat,
+                     std::unique_ptr<dsl_schema::ContentNode> content);
+
+    MessageId id() const;
+    ChatId chat() const;
+    UserId sender() const;
+    time_point sendedAt() const;
+    dsl_schema::ContentNode*content() const;
 
 private:
     MessageId m_id;
     ChatId m_chat;
     UserId m_sender;
     time_point m_sendedAt;
-    std::unique_ptr<dsl_schema::ContentNode> content;
+    std::unique_ptr<dsl_schema::ContentNode> m_content;
 };
 
 }
