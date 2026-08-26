@@ -3,9 +3,9 @@
 #include <chrono>
 #include <QDebug>
 
-User::User(const QString &id, const QString &name)
-    : m_id(id),
-    m_name(name),
+User::User(UserId id, const QString &name)
+    : m_name(name),
+    m_id(id),
     m_status(UserStatus::Online),
     m_lastSeen(std::chrono::system_clock::now())
 {
@@ -13,7 +13,7 @@ User::User(const QString &id, const QString &name)
     qDebug() << "args: id=" << id << ", name=" << name;
 }
 
-QString User::id() const
+UserId User::id() const
 {
     return this->m_id;
 }

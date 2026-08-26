@@ -23,8 +23,8 @@ class User
 
 public:
     User() = default;
-    explicit User(const UserId& id, const QString& name);
-    explicit User(const UserId& id, const QString& name, UserStatus status, time_point lastSeen);
+    explicit User(UserId id, const QString& name);
+    explicit User(UserId id, const QString& name, UserStatus status, time_point lastSeen);
 
     UserId id() const;
 

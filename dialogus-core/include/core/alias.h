@@ -5,5 +5,6 @@
 
 using UserId = uint64_t;
 using ChatId = uint64_t;
+using MessageId = uint64_t;
 
 #endif // ALIAS_H
