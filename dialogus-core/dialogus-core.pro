@@ -16,6 +16,7 @@ SOURCES += \
     $$SOURCE_ROOT/core/chat.cpp \
     $$SOURCE_ROOT/core/message.cpp \
     src/core/readmarker.cpp \
+    src/exceptions/invalidargumentexception.cpp \
     src/exceptions/nosuchchatexception.cpp \
     src/exceptions/nosuchmessageexception.cpp \
     src/exceptions/nosuchuserexception.cpp \
@@ -32,6 +33,7 @@ HEADERS += \
     include/core/readmarker.h \
     include/exceptions/alreadyexistsexception.h \
     include/exceptions/base.h \
+    include/exceptions/invalidargumentexception.h \
     include/exceptions/nosuchchatexception.h \
     include/exceptions/nosuchmessageexception.h \
     include/exceptions/nosuchuserexception.h \
